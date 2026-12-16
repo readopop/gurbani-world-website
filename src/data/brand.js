@@ -12,9 +12,9 @@ export const BRAND_CONFIG = {
   contactEmailPlaceholder: 'simranmalapro@gmail.com',
   socialLinks: {
     facebook: {
-      url: '#facebook-placeholder',
-      handle: '@gurbaniworldofficial',
-      isPlaceholder: true,
+      url: 'https://www.facebook.com/profile.php?id=61590841043781&sk=directory_links',
+      handle: 'Official Gurbani World Page',
+      isPlaceholder: false,
     },
     instagram: {
       url: '#instagram-placeholder',
