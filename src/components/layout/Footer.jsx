@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Smartphone, ExternalLink } from 'lucide-react';
+import { Smartphone, ExternalLink, Instagram } from 'lucide-react';
 
 // lucide-react v1 no longer ships brand icons, so the Facebook mark is inlined.
 function Facebook({ className }) {
@@ -76,14 +76,6 @@ export default function Footer({ onOpenSeoBlueprint }) {
                   Privacy Policy
                 </Link>
               </li>
-              {/* <li>
-                <Link
-                  to="/app-privacy-policy"
-                  className="hover:text-[#D4AF37] transition text-xs text-[#D4AF37] cursor-pointer"
-                >
-                  Android App Privacy Policy
-                </Link>
-              </li> */}
               <li>
                 <Link to="/terms" className="hover:text-[#D4AF37] transition cursor-pointer">
                   Terms and Conditions
@@ -112,6 +104,17 @@ export default function Footer({ onOpenSeoBlueprint }) {
                 <span>Facebook</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
+              <a
+                href={BRAND_CONFIG.socialLinks.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Gurbani World official Instagram page"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2A1B12] hover:bg-[#362317] border border-[#D4AF37]/45 text-xs font-bold text-[#D4AF37] transition"
+              >
+                <Instagram className="w-4 h-4" />
+                <span>Instagram</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>
@@ -125,7 +128,6 @@ export default function Footer({ onOpenSeoBlueprint }) {
             <p className="text-[#D4AF37] font-medium">
               Developed with devotion by {BRAND_CONFIG.organization}.
             </p>
-            
           </div>
         </div>
       </div>
