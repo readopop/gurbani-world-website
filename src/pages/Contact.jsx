@@ -94,16 +94,15 @@ export default function Contact() {
                 </a>
 
                 <a
-                  href={BRAND_CONFIG.socialLinks.instagram.url}
+                  href="https://www.instagram.com/gurbani_world_app/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Visit @gurbani_world_app on Instagram"
                   className="flex items-center justify-between p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E6DEC8] hover:border-[#D4AF37] transition"
                 >
                   <div>
                     <p className="text-sm font-bold text-[#1C120C]">Instagram</p>
-                    <p className="text-xs text-[#6E5A48]">
-                      {BRAND_CONFIG.socialLinks.instagram.handle}
-                    </p>
+                    <p className="text-xs text-[#6E5A48]">@gurbani_world_app</p>
                   </div>
                   <Instagram className="w-4 h-4 text-[#E07A16]" />
                 </a>
