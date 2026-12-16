@@ -3,14 +3,21 @@ import { useLocation } from 'react-router-dom';
 import { BRAND_CONFIG } from '../data/brand';
 import { PAGE_META } from '../data/pageMeta';
 
-// Existing runtime head management (title, meta tags, favicon, JSON-LD), relocated
-// unchanged from App.jsx. Only the route key changed: it is now the URL path.
+const BASE_URL = 'https://gurbaniworld.netlify.app';
+// Use an existing public asset so social previews and schema do not point to missing files.
+const DEFAULT_OG_IMAGE = `${BASE_URL}/logo.png`;
+const APP_LOGO_URL = `${BASE_URL}/logo.png`;
+
 export default function usePageMeta() {
   const { pathname } = useLocation();
-  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const path = pathname.length > 1 ? pathname.replace(/\\/+$/, '') : pathname;
 
   useEffect(() => {
     const activeSeo = PAGE_META[path] || PAGE_META.notFound;
+    const isKnownRoute = Boolean(PAGE_META[path]);
+    const canonicalUrl = `${BASE_URL}${path === '/' ? '/' : path}`;
+    const pageImage = activeSeo.image || DEFAULT_OG_IMAGE;
+
     document.title = activeSeo.title;
 
     const upsertMeta = (attrName, attrValue, content) => {
@@ -25,36 +32,44 @@ export default function usePageMeta() {
 
     upsertMeta('name', 'description', activeSeo.desc);
 
+    // Keep error/unknown routes out of search results.
+    upsertMeta('name', 'robots', isKnownRoute ? 'index, follow' : 'noindex, nofollow');
+
     // Keep one canonical URL per known route; omit canonicals on the 404 route.
     const canonicalId = 'gurbani-world-canonical';
     let canonicalLink = document.getElementById(canonicalId);
-    if (PAGE_META[path]) {
+    if (isKnownRoute) {
       if (!canonicalLink) {
         canonicalLink = document.createElement('link');
         canonicalLink.id = canonicalId;
         canonicalLink.rel = 'canonical';
         document.head.appendChild(canonicalLink);
       }
-      canonicalLink.href = `https://gurbaniworld.netlify.app${path === '/' ? '/' : path}`;
-      upsertMeta('property', 'og:url', canonicalLink.href);
+      canonicalLink.href = canonicalUrl;
+      upsertMeta('property', 'og:url', canonicalUrl);
     } else {
       canonicalLink?.remove();
       document.querySelector('meta[property="og:url"]')?.remove();
     }
+
     upsertMeta(
       'name',
       'keywords',
       'Gurbani World, Gurbani World App, Gurbani App, Nitnem App, Sikh Spiritual App, Gurbani Search, Sikh Learning, Sikh History, Waheguru Simran, Daily Hukamnama, Singh Tech, SINGH TECH',
     );
+
+    // Open Graph and Twitter preview metadata.
     upsertMeta('property', 'og:title', activeSeo.title);
     upsertMeta('property', 'og:description', activeSeo.desc);
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:site_name', 'Gurbani World');
+    upsertMeta('property', 'og:image', pageImage);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', activeSeo.title);
     upsertMeta('name', 'twitter:description', activeSeo.desc);
+    upsertMeta('name', 'twitter:image', pageImage);
 
-    // Dynamic Brand Crest Favicon Data URI matching Official App Icon
+    // Dynamic brand crest favicon.
     const faviconSvg = encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#053E41"/><rect x="40" y="13" width="2.5" height="22" fill="#F97316"/><polygon points="42.5,13.5 72,20 42.5,26.5" fill="#FF6B00"/><circle cx="51.5" cy="20" r="2.2" stroke="#1E1B4B" stroke-width="1.3" fill="none"/><text x="50" y="53" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800" font-family="sans-serif">ਗੁਰਬਾਣੀ</text><text x="21.5" y="83" text-anchor="middle" fill="#FACC15" font-size="22" font-weight="900" font-family="sans-serif">W</text><circle cx="42.5" cy="74.5" r="10" fill="#2563EB"/><path d="M36 70C39 68 44 68 47 70C48 72 46 75 43 75C40 75 39 79 37 80C35 78 35 73 36 70Z" fill="#84CC16"/><text x="73" y="83" text-anchor="middle" fill="#FACC15" font-size="22" font-weight="900" font-family="sans-serif">RLD</text></svg>`,
     );
@@ -66,7 +81,16 @@ export default function usePageMeta() {
     }
     linkIcon.href = `data:image/svg+xml,${faviconSvg}`;
 
-    // Inject Organization & SoftwareApplication JSON-LD Schema for Google & AI Search Engines
+    // Only publish real social profile URLs; exclude placeholder links and store URLs.
+    const sameAsLinks = [
+      BRAND_CONFIG.socialLinks?.facebook,
+      BRAND_CONFIG.socialLinks?.instagram,
+      BRAND_CONFIG.socialLinks?.youtube,
+    ]
+      .filter((social) => social?.url && !social.isPlaceholder && /^https?:\\/\\//.test(social.url))
+      .map((social) => social.url);
+
+    // Inject Organization, WebSite, and SoftwareApplication structured data.
     const schemaId = 'gurbani-world-jsonld';
     let scriptTag = document.getElementById(schemaId);
     if (!scriptTag) {
@@ -81,23 +105,39 @@ export default function usePageMeta() {
       '@graph': [
         {
           '@type': 'Organization',
-          '@id': 'https://gurbaniworld.netlify.app/#organization',
+          '@id': `${BASE_URL}/#organization`,
           name: 'Singh Tech',
-          alternateName: 'SINGH TECH',
-          url: 'https://gurbaniworld.netlify.app/',
-          sameAs: [BRAND_CONFIG.socialLinks.facebook.url],
+          alternateName: ['SINGH TECH', 'Singh Creations'],
+          url: `${BASE_URL}/`,
+          logo: {
+            '@type': 'ImageObject',
+            url: APP_LOGO_URL,
+          },
+          sameAs: sameAsLinks,
           description:
             'Singh Tech is the developer and publisher of the Gurbani World Android application and its supporting digital services.',
         },
         {
+          '@type': 'WebSite',
+          '@id': `${BASE_URL}/#website`,
+          url: `${BASE_URL}/`,
+          name: 'Gurbani World',
+          alternateName: 'Gurbani World App',
+          publisher: {
+            '@id': `${BASE_URL}/#organization`,
+          },
+          inLanguage: ['en', 'pa'],
+        },
+        {
           '@type': 'SoftwareApplication',
-          '@id': 'https://gurbaniworld.netlify.app/#software',
+          '@id': `${BASE_URL}/#software`,
           name: 'Gurbani World',
           alternateName: 'Gurbani World by Singh Tech',
           description:
             'Gurbani World is an Android app for Gurbani and Sikh learning, with daily Hukamnama Sahib, Nitnem Banis, a Gurbani library, Simran tools, and Sikh educational resources.',
-          url: 'https://gurbaniworld.netlify.app/',
-          mainEntityOfPage: 'https://gurbaniworld.netlify.app/',
+          url: `${BASE_URL}/`,
+          image: pageImage,
+          mainEntityOfPage: isKnownRoute ? canonicalUrl : `${BASE_URL}/`,
           applicationCategory: 'BooksAndReferenceApplication',
           operatingSystem: 'Android',
           identifier: {
@@ -105,13 +145,20 @@ export default function usePageMeta() {
             propertyID: 'Google Play package name',
             value: 'com.singhcreations.gurbaniworld',
           },
+          featureList: [
+            'Daily Hukamnama Sahib',
+            '30+ Nitnem Banis',
+            'Gurbani Library & Search',
+            'Simran Mala Counter',
+            'Sikh History & Educational Resources',
+          ],
           installUrl: BRAND_CONFIG.playStoreUrl,
           downloadUrl: BRAND_CONFIG.playStoreUrl,
           author: {
-            '@id': 'https://gurbaniworld.netlify.app/#organization',
+            '@id': `${BASE_URL}/#organization`,
           },
           publisher: {
-            '@id': 'https://gurbaniworld.netlify.app/#organization',
+            '@id': `${BASE_URL}/#organization`,
           },
           offers: {
             '@type': 'Offer',
@@ -123,6 +170,7 @@ export default function usePageMeta() {
         },
       ],
     };
+
     scriptTag.textContent = JSON.stringify(structuredData);
   }, [path]);
 }
