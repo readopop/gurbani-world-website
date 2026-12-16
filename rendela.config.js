@@ -1,4 +1,21 @@
 // Build-time HTML snapshots for the site's public SEO routes.
+import net from "node:net";
+
+// Ask the OS for a free port instead of hard-coding one: fixed ports can
+// already be taken in Netlify's build environment (EADDRINUSE).
+const getFreePort = () =>
+  new Promise((resolve, reject) => {
+    const srv = net.createServer();
+    srv.unref();
+    srv.on("error", reject);
+    srv.listen(0, () => {
+      const { port } = srv.address();
+      srv.close(() => resolve(port));
+    });
+  });
+
+const port = await getFreePort();
+
 export default {
   pages: [
     { url: "/" },
@@ -14,8 +31,7 @@ export default {
     { url: "/terms" },
   ],
   buildDir: "dist",
-  // Use a high, dedicated port to avoid collisions with Netlify's build services.
-  port: 49173,
+  port,
   savePath: "pages",
   pageWaitTime: 500,
   pageTimeout: 30000,

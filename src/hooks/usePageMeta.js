@@ -10,7 +10,7 @@ const APP_LOGO_URL = `${BASE_URL}/logo.png`;
 
 export default function usePageMeta() {
   const { pathname } = useLocation();
-  const path = pathname.length > 1 ? pathname.replace(/\\/+$/, '') : pathname;
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
 
   useEffect(() => {
     const activeSeo = PAGE_META[path] || PAGE_META.notFound;
@@ -87,7 +87,7 @@ export default function usePageMeta() {
       BRAND_CONFIG.socialLinks?.instagram,
       BRAND_CONFIG.socialLinks?.youtube,
     ]
-      .filter((social) => social?.url && !social.isPlaceholder && /^https?:\\/\\//.test(social.url))
+      .filter((social) => social?.url && !social.isPlaceholder && /^https?:\/\//.test(social.url))
       .map((social) => social.url);
 
     // Inject Organization, WebSite, and SoftwareApplication structured data.
