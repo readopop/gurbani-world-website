@@ -14,7 +14,8 @@ export default {
     { url: "/terms" },
   ],
   buildDir: "dist",
-  port: 3301,
+  // Use a high, dedicated port to avoid collisions with Netlify's build services.
+  port: 49173,
   savePath: "pages",
   pageWaitTime: 500,
   pageTimeout: 30000,
