@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Heart, ExternalLink, Mail, Send, Info, Copy, Check, Share2 } from 'lucide-react';
+import { Heart, ExternalLink, Mail, Send, Info, Copy, Check, Share2, Instagram } from 'lucide-react';
 import { BRAND_CONFIG } from '../data/brand';
 
 export default function Contact() {
@@ -82,11 +82,6 @@ export default function Contact() {
                   href={BRAND_CONFIG.socialLinks.facebook.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => {
-                    if (BRAND_CONFIG.socialLinks.facebook.isPlaceholder) {
-                      e.preventDefault();
-                    }
-                  }}
                   className="flex items-center justify-between p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E6DEC8] hover:border-[#D4AF37] transition"
                 >
                   <div>
@@ -100,20 +95,17 @@ export default function Contact() {
 
                 <a
                   href={BRAND_CONFIG.socialLinks.instagram.url}
-                  onClick={(e) => {
-                    if (BRAND_CONFIG.socialLinks.instagram.isPlaceholder) {
-                      e.preventDefault();
-                    }
-                  }}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center justify-between p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E6DEC8] hover:border-[#D4AF37] transition"
                 >
                   <div>
                     <p className="text-sm font-bold text-[#1C120C]">Instagram</p>
                     <p className="text-xs text-[#6E5A48]">
-                      {BRAND_CONFIG.socialLinks.instagram.handle} (URL Placeholder)
+                      {BRAND_CONFIG.socialLinks.instagram.handle}
                     </p>
                   </div>
-                  <Heart className="w-4 h-4 text-[#E07A16]" />
+                  <Instagram className="w-4 h-4 text-[#E07A16]" />
                 </a>
 
                 <a
@@ -218,7 +210,7 @@ export default function Contact() {
                       href={`mailto:${BRAND_CONFIG.contactEmailPlaceholder}?subject=${encodeURIComponent(
                         contactForm.subject || 'Gurbani World Inquiry',
                       )}&body=${encodeURIComponent(
-                        `Name: ${contactForm.name}\nEmail: ${contactForm.email}\n\n${contactForm.message}`,
+                        `Name: ${contactForm.name}\\nEmail: ${contactForm.email}\\n\\n${contactForm.message}`,
                       )}`}
                       className="inline-flex items-center gap-1.5 font-bold text-[#7D5F12] underline"
                     >
