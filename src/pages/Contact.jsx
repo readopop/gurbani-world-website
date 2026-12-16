@@ -210,7 +210,7 @@ export default function Contact() {
                       href={`mailto:${BRAND_CONFIG.contactEmailPlaceholder}?subject=${encodeURIComponent(
                         contactForm.subject || 'Gurbani World Inquiry',
                       )}&body=${encodeURIComponent(
-                        `Name: ${contactForm.name}\\nEmail: ${contactForm.email}\\n\\n${contactForm.message}`,
+                        `Name: ${contactForm.name}\nEmail: ${contactForm.email}\n\n${contactForm.message}`,
                       )}`}
                       className="inline-flex items-center gap-1.5 font-bold text-[#7D5F12] underline"
                     >
