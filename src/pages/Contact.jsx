@@ -80,6 +80,8 @@ export default function Contact() {
 
                 <a
                   href={BRAND_CONFIG.socialLinks.facebook.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={(e) => {
                     if (BRAND_CONFIG.socialLinks.facebook.isPlaceholder) {
                       e.preventDefault();
@@ -90,7 +92,7 @@ export default function Contact() {
                   <div>
                     <p className="text-sm font-bold text-[#1C120C]">Facebook</p>
                     <p className="text-xs text-[#6E5A48]">
-                      {BRAND_CONFIG.socialLinks.facebook.handle} (URL Placeholder)
+                      {BRAND_CONFIG.socialLinks.facebook.handle}
                     </p>
                   </div>
                   <Share2 className="w-4 h-4 text-[#7D5F12]" />
