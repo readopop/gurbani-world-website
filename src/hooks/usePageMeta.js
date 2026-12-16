@@ -88,6 +88,8 @@ export default function usePageMeta() {
             name: 'Singh Tech',
           },
           slogan: 'Connect with Gurbani, Connect with Guru.',
+          url: 'https://gurbaniworld.netlify.app/',
+          sameAs: [BRAND_CONFIG.socialLinks.facebook.url],
           description:
             'An all-in-one Sikh spiritual and Gurbani learning digital platform providing daily Hukamnama Sahib, Nitnem Banis, Gurbani library, Simran tools, and Sikh educational resources.',
         },
