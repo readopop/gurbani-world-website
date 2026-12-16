@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Smartphone, ExternalLink, Code2 } from 'lucide-react';
+import { Smartphone, ExternalLink, Facebook } from 'lucide-react';
 import { BRAND_CONFIG } from '../../data/brand';
 import { GurbaniWorldLogo } from '../GurbaniWorldLogo';
 
@@ -81,7 +81,7 @@ export default function Footer({ onOpenSeoBlueprint }) {
                 </Link>
               </li>
             </ul>
-            <div className="pt-1">
+            <div className="pt-1 flex flex-wrap items-center gap-3">
               <a
                 href={BRAND_CONFIG.playStoreUrl}
                 target="_blank"
@@ -90,6 +90,17 @@ export default function Footer({ onOpenSeoBlueprint }) {
               >
                 <Smartphone className="w-4 h-4" />
                 <span>Google Play Store</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={BRAND_CONFIG.socialLinks.facebook.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Gurbani World official Facebook page"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2A1B12] hover:bg-[#362317] border border-[#D4AF37]/45 text-xs font-bold text-[#D4AF37] transition"
+              >
+                <Facebook className="w-4 h-4" />
+                <span>Facebook</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
