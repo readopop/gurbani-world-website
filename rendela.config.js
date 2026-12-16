@@ -14,7 +14,7 @@ export default {
     { url: "/terms" },
   ],
   buildDir: "dist",
-  port: 3300,
+  port: 3301,
   savePath: "pages",
   pageWaitTime: 500,
   pageTimeout: 30000,
