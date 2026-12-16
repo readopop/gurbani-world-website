@@ -17,9 +17,9 @@ export const BRAND_CONFIG = {
       isPlaceholder: false,
     },
     instagram: {
-      url: '#instagram-placeholder',
-      handle: '@gurbaniworld.official',
-      isPlaceholder: true,
+      url: 'https://www.instagram.com/gurbani_world_app/',
+      handle: '@gurbani_world_app',
+      isPlaceholder: false,
     },
   },
 };
